@@ -427,7 +427,7 @@ class MLX90393:
             raise ValueError("Incorrect oversampling level.")
         reg = self.read_reg(_CMD_REG_CONF3)
         reg &= 0xE7FF
-        reg |= (level & 0x3) << 12
+        reg |= (level & 0x3) << 11
         self.write_reg(_CMD_REG_CONF3, reg)
         self._osr2 = level
 
